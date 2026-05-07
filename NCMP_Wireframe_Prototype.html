@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCMP – National Case Management Platform | Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="top-nav">
+  <div class="brand">
+    <div class="brand-icon">🛡️</div>
+    NCMP Sri Lanka
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchMain('public', this)">🌐 Public Reporting Portal</button>
+    <button class="tab-btn" onclick="switchMain('internal', this)">🔐 Case Management System <span class="badge">3</span></button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- PUBLIC PORTAL                                                      -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div id="panel-public" class="panel active">
+
+  <!-- Hero -->
+  <div class="public-hero">
+    <div class="hero-tag">🇱🇰 Government of Sri Lanka</div>
+    <h1>Report. Track. Recover.</h1>
+    <p>A safe, confidential platform for reporting Sexual and Gender-Based Violence (SGBV) and Technology-Facilitated Gender-Based Violence (TFGBV). Your report reaches the right agency instantly.</p>
+    <div class="helpline-strip">
+      <span>📞 24/7 Helpline</span>
+      <strong>1938</strong>
+      <span style="opacity:0.6">|</span>
+      <span>All calls are free and confidential</span>
+    </div>
+  </div>
+
+  <div class="public-body">
+    <!-- Sub-tabs -->
+    <div class="sub-tabs">
+      <button class="sub-tab active" onclick="switchPublicTab('report', this)">📋 Report an Incident</button>
+      <button class="sub-tab" onclick="switchPublicTab('track', this)">🔍 Track My Case</button>
+      <button class="sub-tab" onclick="switchPublicTab('resources', this)">💙 Support Resources</button>
+    </div>
+
+    <!-- REPORT SECTION -->
+    <div id="pub-report" class="section active">
+
+      <!-- Step 1: Choose report type -->
+      <div id="step1" class="section active">
+        <div class="stepper">
+          <div class="step active">
+            <div class="step-num">1</div>
+            <div class="step-label">Report Type</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step future">
+            <div class="step-num">2</div>
+            <div class="step-label">Category</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step future">
+            <div class="step-num">3</div>
+            <div class="step-label">Incident Details</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step future">
+            <div class="step-num">4</div>
+            <div class="step-label">Evidence</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step future">
+            <div class="step-num">5</div>
+            <div class="step-label">Submit</div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>How would you like to report?</h3>
+          <div class="report-options">
+            <div class="report-card selected" onclick="selectReportType(this)">
+              <span class="recommended">Recommended</span>
+              <div class="card-icon">🎭</div>
+              <h3>Anonymous Report</h3>
+              <p>Your identity is fully protected. You'll receive a secure Case Reference Code to track your case's progress without revealing who you are.</p>
+            </div>
+            <div class="report-card" onclick="selectReportType(this)">
+              <div class="card-icon">👤</div>
+              <h3>Identified Report</h3>
+              <p>Provide your contact details to receive SMS/email updates and enable officers to contact you directly for follow-up if needed.</p>
+            </div>
+          </div>
+          <div style="background:var(--sky); border-radius:8px; padding:14px 18px; font-size:13px; color:var(--grey-600); margin-bottom:20px;">
+            ℹ️ <strong>Your safety is our priority.</strong> All information is encrypted and only shared with the relevant investigating authority. You can always switch from identified to anonymous before submitting.
+          </div>
+          <div id="step1-error" class="step-error" role="alert" aria-live="polite"></div>
+          <div class="form-actions">
+            <div></div>
+            <button class="btn btn-primary step-next" data-step-next="step1" onclick="goStep('step1','step2')">Continue →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Category -->
+      <div id="step2" class="section">
+        <div class="stepper">
+          <div class="step done"><div class="step-num">✓</div><div class="step-label">Report Type</div></div>
+          <div class="step-line done"></div>
+          <div class="step active"><div class="step-num">2</div><div class="step-label">Category</div></div>
+          <div class="step-line"></div>
+          <div class="step future"><div class="step-num">3</div><div class="step-label">Incident Details</div></div>
+          <div class="step-line"></div>
+          <div class="step future"><div class="step-num">4</div><div class="step-label">Evidence</div></div>
+          <div class="step-line"></div>
+          <div class="step future"><div class="step-num">5</div><div class="step-label">Submit</div></div>
+        </div>
+        <div class="form-card">
+          <h3>What type of incident are you reporting?</h3>
+          <div class="category-grid">
+            <div class="cat-card selected" onclick="selectCat(this)">
+              <div class="cat-icon">🏠</div>
+              <div class="cat-name">Domestic / Physical Violence</div>
+              <div class="cat-dest">→ PCWB</div>
+            </div>
+            <div class="cat-card" onclick="selectCat(this)">
+              <div class="cat-icon">🔞</div>
+              <div class="cat-name">Sexual Assault</div>
+              <div class="cat-dest">→ PCWB + MoWCA</div>
+            </div>
+            <div class="cat-card" onclick="selectCat(this)">
+              <div class="cat-icon">👦</div>
+              <div class="cat-name">Child Abuse / Protection</div>
+              <div class="cat-dest">→ NCPA + PCWB</div>
+            </div>
+            <div class="cat-card" onclick="selectCat(this)">
+              <div class="cat-icon">💻</div>
+              <div class="cat-name">Online Harassment / Cybercrime</div>
+              <div class="cat-dest">→ CCID + SLCERT</div>
+            </div>
+            <div class="cat-card" onclick="selectCat(this)">
+              <div class="cat-icon">📸</div>
+              <div class="cat-name">Non-Consensual Image Sharing</div>
+              <div class="cat-dest">→ CCID + PCWB</div>
+            </div>
+            <div class="cat-card" onclick="selectCat(this)">
+              <div class="cat-icon">🔀</div>
+              <div class="cat-name">Multiple / Not Sure</div>
+              <div class="cat-dest">→ MoWCA (Coordinator)</div>
+            </div>
+          </div>
+          <div class="routing-preview">
+            <div class="rp-icon">🔀</div>
+            <div>
+              <h4>Your case will be automatically routed to:</h4>
+              <div class="agency-pills">
+                <span class="agency-pill">PCWB</span>
+                <span class="agency-pill secondary">MoWCA</span>
+              </div>
+              <p style="margin-top:6px;">Primary handler will acknowledge within 24 hours.</p>
+            </div>
+          </div>
+          <div id="step2-error" class="step-error" role="alert" aria-live="polite"></div>
+          <div class="form-actions">
+            <button class="btn btn-secondary btn-sm" onclick="goStep('step2','step1')">← Back</button>
+            <button class="btn btn-primary step-next" data-step-next="step2" onclick="goStep('step2','step3')">Continue →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Details -->
+      <div id="step3" class="section">
+        <div class="stepper">
+          <div class="step done"><div class="step-num">✓</div><div class="step-label">Report Type</div></div>
+          <div class="step-line done"></div>
+          <div class="step done"><div class="step-num">✓</div><div class="step-label">Category</div></div>
+          <div class="step-line done"></div>
+          <div class="step active"><div class="step-num">3</div><div class="step-label">Incident Details</div></div>
+          <div class="step-line"></div>
+          <div class="step future"><div class="step-num">4</div><div class="step-label">Evidence</div></div>
+          <div class="step-line"></div>
+          <div class="step future"><div class="step-num">5</div><div class="step-label">Submit</div></div>
+        </div>
+        <div class="form-card">
+          <h3>Incident Details</h3>
+          <div class="anon-badge">🎭 Reporting Anonymously — your identity is protected</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>When did this happen? <span class="optional">(approximate is fine)</span></label>
+              <input type="date" class="form-control" value="2026-05-01" data-required="true">
+            </div>
+            <div class="form-group">
+              <label>Location of incident <span class="optional">(district / area)</span></label>
+              <input type="text" class="form-control" placeholder="e.g. Colombo, Western Province" data-required="true">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Describe what happened</label>
+            <textarea class="form-control" placeholder="Please describe the incident in as much detail as you are comfortable sharing. You do not need to include any information that might identify you." data-required="true">The victim was harassed repeatedly through social media messages over three weeks. The perpetrator threatened to share private images and demanded money.</textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Is the perpetrator known to you? <span class="optional"></span></label>
+              <select class="form-control">
+                <option>Yes – family member</option>
+                <option>Yes – acquaintance</option>
+                <option>Yes – intimate partner</option>
+                <option>No – stranger</option>
+                <option>Unknown / Online only</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Victim's approximate age group <span class="optional">(helps routing)</span></label>
+              <select class="form-control">
+                <option>Under 18</option>
+                <option selected>18–35</option>
+                <option>35–60</option>
+                <option>Over 60</option>
+                <option>Prefer not to say</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Is the victim in immediate danger right now?</label>
+            <div style="display:flex;gap:12px;margin-top:6px;">
+              <label style="display:flex;align-items:center;gap:8px;font-weight:400;cursor:pointer;"><input type="radio" name="danger" value="yes"> <span style="font-size:14px;color:var(--red);font-weight:600;">Yes – get help now</span></label>
+              <label style="display:flex;align-items:center;gap:8px;font-weight:400;cursor:pointer;"><input type="radio" name="danger" value="no" checked> <span style="font-size:14px;">No</span></label>
+              <label style="display:flex;align-items:center;gap:8px;font-weight:400;cursor:pointer;"><input type="radio" name="danger" value="unsure"> <span style="font-size:14px;">Unsure</span></label>
+            </div>
+          </div>
+          <div id="step3-error" class="step-error" role="alert" aria-live="polite"></div>
+          <div class="form-actions">
+            <button class="btn btn-secondary btn-sm" onclick="goStep('step3','step2')">← Back</button>
+            <button class="btn btn-primary step-next" data-step-next="step3" onclick="goStep('step3','step4')">Continue →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Evidence -->
+      <div id="step4" class="section">
+        <div class="stepper">
+          <div class="step done"><div class="step-num">✓</div><div class="step-label">Report Type</div></div>
+          <div class="step-line done"></div>
+          <div class="step done"><div class="step-num">✓</div><div class="step-label">Category</div></div>
+          <div class="step-line done"></div>
+          <div class="step done"><div class="step-num">✓</div><div class="step-label">Incident Details</div></div>
+          <div class="step-line done"></div>
+          <div class="step active"><div class="step-num">4</div><div class="step-label">Evidence</div></div>
+          <div class="step-line"></div>
+          <div class="step future"><div class="step-num">5</div><div class="step-label">Submit</div></div>
+        </div>
+        <div class="form-card">
+          <h3>Upload Evidence <span class="optional" style="font-size:13px;font-weight:400;color:var(--grey-400);">— Optional but strongly recommended</span></h3>
+          <div class="upload-zone" style="margin-bottom:16px;">
+            <div class="up-icon">📎</div>
+            <p>Drag and drop files here, or <span>click to browse</span></p>
+            <p style="margin-top:6px;font-size:12px;">Accepted: Images, videos, PDFs, chat screenshots • Max 50MB per file • Up to 10 files</p>
+          </div>
+          <!-- Simulated uploaded files -->
+          <ul class="evidence-list">
+            <li class="evidence-item">
+              <span class="ev-icon">🖼️</span>
+              <div class="ev-name">screenshot_messages.jpg</div>
+              <div class="ev-size">2.3 MB</div>
+              <button class="ev-download">🗑️</button>
+            </li>
+            <li class="evidence-item">
+              <span class="ev-icon">📄</span>
+              <div class="ev-name">chat_export_whatsapp.pdf</div>
+              <div class="ev-size">0.8 MB</div>
+              <button class="ev-download">🗑️</button>
+            </li>
+          </ul>
+          <div style="background:rgba(30,123,71,0.08);border:1px solid rgba(30,123,71,0.2);border-radius:8px;padding:12px 16px;margin-top:12px;font-size:13px;color:var(--green);">
+            🔒 All files are encrypted with AES-256 immediately upon upload and are only accessible to the assigned investigating officer.
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-secondary btn-sm" onclick="goStep('step4','step3')">← Back</button>
+            <button class="btn btn-primary" onclick="goStep('step4','step5')">Review & Submit →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5: Review & Submit -->
+      <div id="step5" class="section">
+        <div class="stepper">
+          <div class="step done"><div class="step-num">✓</div><div class="step-label">Report Type</div></div>
+          <div class="step-line done"></div>
+          <div class="step done"><div class="step-num">✓</div><div class="step-label">Category</div></div>
+          <div class="step-line done"></div>
+          <div class="step done"><div class="step-num">✓</div><div class="step-label">Incident Details</div></div>
+          <div class="step-line done"></div>
+          <div class="step done"><div class="step-num">✓</div><div class="step-label">Evidence</div></div>
+          <div class="step-line done"></div>
+          <div class="step active"><div class="step-num">5</div><div class="step-label">Submit</div></div>
+        </div>
+        <div class="form-card">
+          <h3>Review Your Report</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+            <div style="background:var(--grey-50);border-radius:8px;padding:16px;border:1px solid var(--grey-200);">
+              <div style="font-size:11px;font-weight:700;color:var(--grey-400);text-transform:uppercase;margin-bottom:6px;">Report Type</div>
+              <div style="font-size:14px;font-weight:600;">🎭 Anonymous</div>
+            </div>
+            <div style="background:var(--grey-50);border-radius:8px;padding:16px;border:1px solid var(--grey-200);">
+              <div style="font-size:11px;font-weight:700;color:var(--grey-400);text-transform:uppercase;margin-bottom:6px;">Incident Category</div>
+              <div style="font-size:14px;font-weight:600;">🏠 Domestic / Physical Violence</div>
+            </div>
+            <div style="background:var(--grey-50);border-radius:8px;padding:16px;border:1px solid var(--grey-200);">
+              <div style="font-size:11px;font-weight:700;color:var(--grey-400);text-transform:uppercase;margin-bottom:6px;">Date of Incident</div>
+              <div style="font-size:14px;font-weight:600;">1 May 2026</div>
+            </div>
+            <div style="background:var(--grey-50);border-radius:8px;padding:16px;border:1px solid var(--grey-200);">
+              <div style="font-size:11px;font-weight:700;color:var(--grey-400);text-transform:uppercase;margin-bottom:6px;">Evidence Files</div>
+              <div style="font-size:14px;font-weight:600;">2 files uploaded</div>
+            </div>
+          </div>
+          <div class="routing-preview">
+            <div class="rp-icon">🔀</div>
+            <div>
+              <h4>Will be routed to:</h4>
+              <div class="agency-pills">
+                <span class="agency-pill">PCWB — Primary</span>
+                <span class="agency-pill secondary">MoWCA — Secondary</span>
+              </div>
+            </div>
+          </div>
+          <div style="background:var(--sky);border-radius:8px;padding:14px 18px;font-size:13px;color:var(--grey-600);margin-bottom:20px;">
+            By submitting this report, you confirm that the information provided is accurate to the best of your knowledge.
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-secondary btn-sm" onclick="goStep('step5','step4')">← Back</button>
+            <button class="btn btn-gold" onclick="submitReport()" style="font-size:15px;padding:14px 32px;">🛡️ Submit Report Securely</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success screen -->
+      <div id="step-success" class="section">
+        <div class="crc-box">
+          <div class="check">✅</div>
+          <h2>Report Submitted Successfully</h2>
+          <p>Your report has been received and routed to the Police Children & Women Bureau (PCWB). Save your Case Reference Code below — you'll need it to track your case.</p>
+          <div class="crc-code">NCMP-2026-08741</div>
+          <div style="opacity:0.85;font-size:13px;margin-bottom:20px;">📋 Copy this code and keep it safe. It does not contain any information that identifies you.</div>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn btn-secondary" onclick="switchPublicTab('track')">🔍 Track This Case</button>
+            <button class="btn" style="background:rgba(255,255,255,0.2);color:white;border:1px solid rgba(255,255,255,0.4);">📋 Copy Code</button>
+          </div>
+        </div>
+        <div style="background:white;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);text-align:center;">
+          <h3 style="color:var(--navy);margin-bottom:8px;">What happens next?</h3>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px;">
+            <div style="padding:16px;background:var(--grey-50);border-radius:8px;">
+              <div style="font-size:24px;margin-bottom:8px;">📬</div>
+              <div style="font-size:13px;font-weight:600;color:var(--navy);">Within 24 hours</div>
+              <div style="font-size:12px;color:var(--grey-600);">PCWB officer acknowledges and assigns a case officer</div>
+            </div>
+            <div style="padding:16px;background:var(--grey-50);border-radius:8px;">
+              <div style="font-size:24px;margin-bottom:8px;">🔍</div>
+              <div style="font-size:13px;font-weight:600;color:var(--navy);">Investigation begins</div>
+              <div style="font-size:12px;color:var(--grey-600);">Officer reviews evidence and may request additional details securely</div>
+            </div>
+            <div style="padding:16px;background:var(--grey-50);border-radius:8px;">
+              <div style="font-size:24px;margin-bottom:8px;">📊</div>
+              <div style="font-size:13px;font-weight:600;color:var(--navy);">Track via CRC</div>
+              <div style="font-size:12px;color:var(--grey-600);">Use code NCMP-2026-08741 anytime to check status</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end pub-report -->
+
+    <!-- TRACK SECTION -->
+    <div id="pub-track" class="section">
+      <div class="track-card">
+        <h3 style="color:var(--navy);margin-bottom:16px;">Track Your Case</h3>
+        <div class="track-input-row">
+          <input id="track-code" type="text" class="form-control" placeholder="Enter Case Reference Code (e.g. NCMP-2026-08741)" value="NCMP-2026-08741">
+          <button class="btn btn-primary" onclick="showTrackResult()">Search</button>
+        </div>
+        <div id="track-error" class="track-error" role="alert" aria-live="polite"></div>
+
+        <div id="track-result" style="display:none;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--grey-200);">
+            <div>
+              <div style="font-size:12px;color:var(--grey-400);margin-bottom:4px;">Case Reference</div>
+              <div style="font-size:20px;font-weight:700;color:var(--navy);font-family:monospace;">NCMP-2026-08741</div>
+            </div>
+            <span class="status-pill investigating">Under Investigation</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;">
+            <div><div style="font-size:11px;color:var(--grey-400);font-weight:700;text-transform:uppercase;margin-bottom:4px;">Assigned To</div><div style="font-size:14px;font-weight:600;">PCWB</div></div>
+            <div><div style="font-size:11px;color:var(--grey-400);font-weight:700;text-transform:uppercase;margin-bottom:4px;">Category</div><div style="font-size:14px;font-weight:600;">Domestic Violence</div></div>
+            <div><div style="font-size:11px;color:var(--grey-400);font-weight:700;text-transform:uppercase;margin-bottom:4px;">Submitted</div><div style="font-size:14px;font-weight:600;">2 May 2026</div></div>
+          </div>
+          <h4 style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:16px;">Case Timeline</h4>
+          <ul class="timeline">
+            <li class="tl-item">
+              <div class="tl-dot green">✓</div>
+              <div class="tl-content">
+                <h4>Report Submitted</h4>
+                <p>2 May 2026 at 14:32 LKT • Anonymous report received and encrypted</p>
+              </div>
+            </li>
+            <li class="tl-item">
+              <div class="tl-dot green">✓</div>
+              <div class="tl-content">
+                <h4>Case Routed to PCWB</h4>
+                <p>2 May 2026 at 14:32 LKT • Auto-routing completed based on incident category</p>
+              </div>
+            </li>
+            <li class="tl-item">
+              <div class="tl-dot green">✓</div>
+              <div class="tl-content">
+                <h4>Case Acknowledged</h4>
+                <p>3 May 2026 at 09:15 LKT • Assigned to a case officer at PCWB</p>
+              </div>
+            </li>
+            <li class="tl-item">
+              <div class="tl-dot blue">🔍</div>
+              <div class="tl-content">
+                <h4>Under Investigation <span class="status-pill investigating" style="margin-left:8px;">Current</span></h4>
+                <p>Since 3 May 2026 • Officer reviewing evidence and conducting enquiries</p>
+              </div>
+            </li>
+            <li class="tl-item">
+              <div class="tl-dot grey">○</div>
+              <div class="tl-content" style="opacity:0.5;">
+                <h4>Resolution / Referral</h4>
+                <p>Pending — officer will update status upon completion</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESOURCES SECTION -->
+    <div id="pub-resources" class="section">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+        <div style="background:white;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border-top:4px solid var(--navy);">
+          <div style="font-size:28px;margin-bottom:12px;">📞</div>
+          <h3 style="color:var(--navy);margin-bottom:6px;">Emergency Helplines</h3>
+          <div style="font-size:14px;color:var(--grey-600);line-height:1.8;">
+            <strong>1938</strong> — Women in Distress Helpline<br>
+            <strong>1929</strong> — Child Helpline (NCPA)<br>
+            <strong>119</strong> — Police Emergency<br>
+            <strong>1990</strong> — Suwa Seriya Ambulance
+          </div>
+        </div>
+        <div style="background:white;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border-top:4px solid var(--green);">
+          <div style="font-size:28px;margin-bottom:12px;">🏥</div>
+          <h3 style="color:var(--navy);margin-bottom:6px;">Medical & Legal Support</h3>
+          <div style="font-size:14px;color:var(--grey-600);line-height:1.8;">
+            Free medical examination at any government hospital.<br>Free legal aid via Legal Aid Commission:<br><strong>011-288-0655</strong>
+          </div>
+        </div>
+        <div style="background:white;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border-top:4px solid var(--gold);">
+          <div style="font-size:28px;margin-bottom:12px;">💙</div>
+          <h3 style="color:var(--navy);margin-bottom:6px;">Counselling & NGOs</h3>
+          <div style="font-size:14px;color:var(--grey-600);line-height:1.8;">
+            Women In Need (WIN): <strong>011-258-5577</strong><br>
+            Mithuru Mithuro: <strong>011-269-0769</strong><br>
+            FOCUS: <strong>011-268-6126</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end public-body -->
+</div><!-- end panel-public -->
+
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- INTERNAL CMS                                                       -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div id="panel-internal" class="panel">
+  <div class="cms-layout">
+
+    <!-- Sidebar -->
+    <aside class="cms-sidebar">
+      <div class="sidebar-user">
+        <div class="user-avatar">SK</div>
+        <div class="user-name">Suresh Karunaratne</div>
+        <div class="user-role">Senior Case Officer</div>
+        <div class="user-org">CCID</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">
+          <div class="sidebar-section-label">Main</div>
+          <a class="sidebar-link active" onclick="switchCmsSection('dashboard', this)">
+            <span class="sl-icon">📊</span> Dashboard
+          </a>
+          <a class="sidebar-link" onclick="switchCmsSection('cases', this)">
+            <span class="sl-icon">📁</span> My Cases
+            <span class="sl-badge">12</span>
+          </a>
+          <a class="sidebar-link" onclick="switchCmsSection('inbox', this)">
+            <span class="sl-icon">📬</span> New Assignments
+            <span class="sl-badge">3</span>
+          </a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-label">Administration</div>
+          <a class="sidebar-link" onclick="switchCmsSection('agencies', this)">
+            <span class="sl-icon">🏢</span> Agencies Overview
+          </a>
+          <a class="sidebar-link">
+            <span class="sl-icon">👥</span> User Management
+          </a>
+          <a class="sidebar-link">
+            <span class="sl-icon">📈</span> Analytics & Reports
+          </a>
+          <a class="sidebar-link">
+            <span class="sl-icon">⚙️</span> System Settings
+          </a>
+        </div>
+        <div class="sidebar-section" style="margin-top:auto;">
+          <a class="sidebar-link" style="color:rgba(192,57,43,0.8);">
+            <span class="sl-icon">🚪</span> Sign Out
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main area -->
+    <main class="cms-main">
+
+      <!-- ── DASHBOARD ── -->
+      <div id="cms-dashboard" class="cms-section active">
+        <div class="cms-topbar">
+          <h2>📊 Dashboard — National Overview</h2>
+          <div class="topbar-actions">
+            <select class="filter-select"><option>All Agencies</option><option>PCWB</option><option>CCID</option><option>NCPA</option><option>MoWCA</option><option>SLCERT</option></select>
+            <select class="filter-select"><option>This Month (May 2026)</option><option>Last 30 days</option><option>This Year</option></select>
+            <button class="notif-bell">🔔<span class="notif-count">3</span></button>
+          </div>
+        </div>
+        <div class="cms-content">
+          <div class="stats-row">
+            <div class="stat-card blue">
+              <span class="stat-icon">📁</span>
+              <div class="stat-label">Total Cases (MTD)</div>
+              <div class="stat-value">247</div>
+              <div class="stat-sub">↑ 18% vs last month</div>
+            </div>
+            <div class="stat-card gold">
+              <span class="stat-icon">⏳</span>
+              <div class="stat-label">Open / Active</div>
+              <div class="stat-value">89</div>
+              <div class="stat-sub">36% of total</div>
+            </div>
+            <div class="stat-card red">
+              <span class="stat-icon">🚨</span>
+              <div class="stat-label">SLA Breaches</div>
+              <div class="stat-value">7</div>
+              <div class="stat-sub">Requires immediate attention</div>
+            </div>
+            <div class="stat-card green">
+              <span class="stat-icon">✅</span>
+              <div class="stat-label">Resolved (MTD)</div>
+              <div class="stat-value">151</div>
+              <div class="stat-sub">61% resolution rate</div>
+            </div>
+          </div>
+
+          <div class="analytics-grid">
+            <div class="chart-placeholder">
+              <h4>Cases by Category — May 2026</h4>
+              <div class="bar-chart">
+                <div class="bar-group">
+                  <div class="bar-stack" style="height:120px;">
+                    <div class="bar-seg" style="flex:3;background:var(--navy);"></div>
+                    <div class="bar-seg" style="flex:1;background:var(--sky-mid);"></div>
+                  </div>
+                  <div class="bar-label">Domestic</div>
+                </div>
+                <div class="bar-group">
+                  <div class="bar-stack" style="height:90px;">
+                    <div class="bar-seg" style="flex:2;background:var(--navy);"></div>
+                    <div class="bar-seg" style="flex:1;background:var(--sky-mid);"></div>
+                  </div>
+                  <div class="bar-label">Cybercrime</div>
+                </div>
+                <div class="bar-group">
+                  <div class="bar-stack" style="height:70px;">
+                    <div class="bar-seg" style="flex:4;background:var(--navy);"></div>
+                    <div class="bar-seg" style="flex:1;background:var(--sky-mid);"></div>
+                  </div>
+                  <div class="bar-label">Child Abuse</div>
+                </div>
+                <div class="bar-group">
+                  <div class="bar-stack" style="height:55px;">
+                    <div class="bar-seg" style="flex:2;background:var(--navy);"></div>
+                    <div class="bar-seg" style="flex:1;background:var(--sky-mid);"></div>
+                  </div>
+                  <div class="bar-label">Sexual Assault</div>
+                </div>
+                <div class="bar-group">
+                  <div class="bar-stack" style="height:40px;">
+                    <div class="bar-seg" style="flex:3;background:var(--navy);"></div>
+                    <div class="bar-seg" style="flex:2;background:var(--sky-mid);"></div>
+                  </div>
+                  <div class="bar-label">Image Abuse</div>
+                </div>
+                <div class="bar-group">
+                  <div class="bar-stack" style="height:30px;">
+                    <div class="bar-seg" style="flex:1;background:var(--navy);"></div>
+                  </div>
+                  <div class="bar-label">Other</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:16px;margin-top:12px;">
+                <span style="display:flex;align-items:center;gap:6px;font-size:12px;"><span style="width:12px;height:12px;background:var(--navy);display:inline-block;border-radius:2px;"></span>Resolved</span>
+                <span style="display:flex;align-items:center;gap:6px;font-size:12px;"><span style="width:12px;height:12px;background:var(--sky-mid);display:inline-block;border-radius:2px;"></span>Active</span>
+              </div>
+            </div>
+            <div class="chart-placeholder">
+              <h4>Case Distribution by Agency</h4>
+              <div class="donut-chart">
+                <svg viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#E5E7EB" stroke-width="20"/>
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#1A3E6F" stroke-width="20" stroke-dasharray="75 125" stroke-dashoffset="-25" transform="rotate(-90 50 50)"/>
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#E8A020" stroke-width="20" stroke-dasharray="50 150" stroke-dashoffset="-100" transform="rotate(-90 50 50)"/>
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#1E7B47" stroke-width="20" stroke-dasharray="35 165" stroke-dashoffset="-150" transform="rotate(-90 50 50)"/>
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#3498DB" stroke-width="20" stroke-dasharray="25 175" stroke-dashoffset="-185" transform="rotate(-90 50 50)"/>
+                  <text x="50" y="54" text-anchor="middle" font-size="14" font-weight="bold" fill="#1F2937">247</text>
+                </svg>
+              </div>
+              <div class="donut-legend">
+                <div class="legend-item"><div class="legend-dot" style="background:var(--navy);"></div><span style="flex:1;font-size:12px;">PCWB</span><span style="font-size:12px;font-weight:700;">93</span></div>
+                <div class="legend-item"><div class="legend-dot" style="background:var(--gold);"></div><span style="flex:1;font-size:12px;">CCID</span><span style="font-size:12px;font-weight:700;">62</span></div>
+                <div class="legend-item"><div class="legend-dot" style="background:var(--green);"></div><span style="flex:1;font-size:12px;">NCPA</span><span style="font-size:12px;font-weight:700;">44</span></div>
+                <div class="legend-item"><div class="legend-dot" style="background:#3498DB;"></div><span style="flex:1;font-size:12px;">SLCERT</span><span style="font-size:12px;font-weight:700;">31</span></div>
+                <div class="legend-item"><div class="legend-dot" style="background:var(--grey-400);"></div><span style="flex:1;font-size:12px;">MoWCA / Other</span><span style="font-size:12px;font-weight:700;">17</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SLA Breach Alert -->
+          <div style="background:rgba(192,57,43,0.08);border:1.5px solid rgba(192,57,43,0.25);border-radius:var(--radius);padding:16px 20px;margin-bottom:24px;display:flex;align-items:center;gap:14px;">
+            <span style="font-size:24px;">🚨</span>
+            <div style="flex:1;">
+              <div style="font-weight:700;color:var(--red);margin-bottom:4px;">7 Cases Approaching SLA Breach</div>
+              <div style="font-size:13px;color:var(--grey-600);">Cases NCMP-2026-00823, 00891, 00912 and 4 others have not been updated in 72+ hours.</div>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="switchCmsSection('cases')">View Cases →</button>
+          </div>
+        </div>
+      </div><!-- end cms-dashboard -->
+
+      <!-- ── CASES ── -->
+      <div id="cms-cases" class="cms-section">
+        <div class="cms-topbar">
+          <h2>📁 Case Management</h2>
+          <div class="topbar-actions">
+            <input type="text" class="filter-select" placeholder="🔍  Search cases..." style="width:220px;">
+            <select class="filter-select"><option>All Statuses</option><option>Open</option><option>Under Investigation</option><option>Escalated</option><option>Pending Legal</option><option>Closed</option></select>
+            <select class="filter-select"><option>All Priorities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select>
+            <button class="notif-bell">🔔<span class="notif-count">3</span></button>
+          </div>
+        </div>
+        <div class="cms-content">
+
+          <!-- Case list (hidden when detail is open) -->
+          <div id="case-list-view">
+            <div class="case-table-card">
+              <div class="case-table-head">
+                <h3>Active Cases — CCID</h3>
+                <div style="font-size:13px;color:var(--grey-400);">Showing 12 of 62 cases</div>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Case ID</th>
+                    <th>Category</th>
+                    <th>Submitted</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Assigned Officer</th>
+                    <th>Last Updated</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr onclick="openCaseDetail()">
+                    <td class="td-id">NCMP-2026-09241</td>
+                    <td>💻 Cyberstalking</td>
+                    <td>5 May 2026</td>
+                    <td><span class="priority-dot critical"></span>Critical</td>
+                    <td><span class="status-pill investigating">Investigating</span></td>
+                    <td>S. Karunaratne</td>
+                    <td>Today 09:12</td>
+                  </tr>
+                  <tr onclick="openCaseDetail()">
+                    <td class="td-id">NCMP-2026-09188</td>
+                    <td>📸 Image Sharing</td>
+                    <td>4 May 2026</td>
+                    <td><span class="priority-dot high"></span>High</td>
+                    <td><span class="status-pill investigating">Investigating</span></td>
+                    <td>S. Karunaratne</td>
+                    <td>Yesterday 16:45</td>
+                  </tr>
+                  <tr onclick="openCaseDetail()">
+                    <td class="td-id">NCMP-2026-08912</td>
+                    <td>💰 Sextortion</td>
+                    <td>2 May 2026</td>
+                    <td><span class="priority-dot critical"></span>Critical</td>
+                    <td><span class="status-pill escalated">Escalated</span></td>
+                    <td>R. Perera</td>
+                    <td>2 May 14:00 ⚠️</td>
+                  </tr>
+                  <tr onclick="openCaseDetail()">
+                    <td class="td-id">NCMP-2026-08741</td>
+                    <td>🏠 Domestic Violence</td>
+                    <td>2 May 2026</td>
+                    <td><span class="priority-dot high"></span>High</td>
+                    <td><span class="status-pill investigating">Investigating</span></td>
+                    <td>S. Karunaratne</td>
+                    <td>3 May 09:15</td>
+                  </tr>
+                  <tr onclick="openCaseDetail()">
+                    <td class="td-id">NCMP-2026-08623</td>
+                    <td>💻 Hacking / Identity</td>
+                    <td>1 May 2026</td>
+                    <td><span class="priority-dot medium"></span>Medium</td>
+                    <td><span class="status-pill open">Open</span></td>
+                    <td>Unassigned</td>
+                    <td>1 May 11:00</td>
+                  </tr>
+                  <tr onclick="openCaseDetail()">
+                    <td class="td-id">NCMP-2026-08411</td>
+                    <td>💻 Online Harassment</td>
+                    <td>28 Apr 2026</td>
+                    <td><span class="priority-dot low"></span>Low</td>
+                    <td><span class="status-pill closed">Closed</span></td>
+                    <td>S. Karunaratne</td>
+                    <td>4 May 10:30</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div style="padding:16px 20px;border-top:1px solid var(--grey-200);display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:13px;color:var(--grey-400);">Showing 1–6 of 62</span>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-secondary btn-sm">← Prev</button>
+                  <button class="btn btn-secondary btn-sm" style="background:var(--navy);color:white;">1</button>
+                  <button class="btn btn-secondary btn-sm">2</button>
+                  <button class="btn btn-secondary btn-sm">3</button>
+                  <button class="btn btn-secondary btn-sm">Next →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Case detail view -->
+          <div id="case-detail-view" style="display:none;">
+            <div style="margin-bottom:16px;">
+              <button class="btn btn-secondary btn-sm" onclick="closeCaseDetail()">← Back to Cases</button>
+            </div>
+            <div style="display:flex;gap:20px;">
+              <!-- Main col -->
+              <div style="flex:1;">
+                <div class="detail-card">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+                    <div>
+                      <div style="font-family:monospace;font-size:18px;font-weight:700;color:var(--navy);">NCMP-2026-09241</div>
+                      <div style="font-size:13px;color:var(--grey-400);margin-top:2px;">💻 Cyberstalking • Submitted 5 May 2026</div>
+                    </div>
+                    <div style="display:flex;gap:8px;align-items:center;">
+                      <span class="status-pill investigating">Investigating</span>
+                      <span style="background:rgba(192,57,43,0.12);color:var(--red);border-radius:99px;font-size:11px;font-weight:700;padding:3px 10px;">🔴 Critical</span>
+                    </div>
+                  </div>
+                  <!-- Workflow -->
+                  <div style="background:var(--grey-50);border-radius:8px;padding:16px;margin-bottom:16px;">
+                    <div style="font-size:12px;font-weight:700;color:var(--grey-400);text-transform:uppercase;margin-bottom:12px;">Case Workflow</div>
+                    <div class="workflow-steps">
+                      <div class="wf-step">
+                        <div class="wf-dot done">✓</div>
+                        <div class="wf-label done">Received</div>
+                      </div>
+                      <div class="wf-step">
+                        <div class="wf-dot done">✓</div>
+                        <div class="wf-label done">Assigned</div>
+                      </div>
+                      <div class="wf-step">
+                        <div class="wf-dot active">🔍</div>
+                        <div class="wf-label active">Investigating</div>
+                      </div>
+                      <div class="wf-step">
+                        <div class="wf-dot future">⚖️</div>
+                        <div class="wf-label">Pending Legal</div>
+                      </div>
+                      <div class="wf-step">
+                        <div class="wf-dot future">✓</div>
+                        <div class="wf-label">Resolved</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="info-grid">
+                    <div class="info-item"><label>Victim Age Group</label><span>18–35</span></div>
+                    <div class="info-item"><label>Perpetrator Relationship</label><span>Unknown / Online Only</span></div>
+                    <div class="info-item"><label>Reporting Mode</label><span>🎭 Anonymous</span></div>
+                    <div class="info-item"><label>Immediate Danger</label><span>No</span></div>
+                    <div class="info-item"><label>Primary Agency</label><span>CCID</span></div>
+                    <div class="info-item"><label>Secondary Agency</label><span>SLCERT</span></div>
+                  </div>
+                </div>
+
+                <div class="detail-card">
+                  <h4>📋 Incident Description</h4>
+                  <p style="font-size:13px;color:var(--grey-600);line-height:1.7;">The victim reported persistent online harassment through multiple social media platforms over three weeks. The perpetrator has been sending threatening messages, demanding money, and threatening to share private images. Two platform usernames have been identified from the uploaded screenshots.</p>
+                </div>
+
+                <div class="detail-card">
+                  <h4>🔒 Evidence Files (2 items)</h4>
+                  <ul class="evidence-list">
+                    <li class="evidence-item">
+                      <span class="ev-icon">🖼️</span>
+                      <div>
+                        <div class="ev-name">screenshot_messages.jpg</div>
+                        <div style="font-size:11px;color:var(--grey-400);">SHA-256: a1b2c3... • Uploaded 5 May 2026 14:32</div>
+                      </div>
+                      <div class="ev-size">2.3 MB</div>
+                      <button class="ev-download" title="Download with watermark">⬇️</button>
+                    </li>
+                    <li class="evidence-item">
+                      <span class="ev-icon">📄</span>
+                      <div>
+                        <div class="ev-name">chat_export_whatsapp.pdf</div>
+                        <div style="font-size:11px;color:var(--grey-400);">SHA-256: d4e5f6... • Uploaded 5 May 2026 14:32</div>
+                      </div>
+                      <div class="ev-size">0.8 MB</div>
+                      <button class="ev-download" title="Download with watermark">⬇️</button>
+                    </li>
+                  </ul>
+                  <button class="btn btn-secondary btn-sm" style="margin-top:8px;">+ Add Evidence</button>
+                </div>
+
+                <div class="detail-card">
+                  <h4>📝 Add Investigation Note</h4>
+                  <textarea class="notes-area" placeholder="Add your investigation notes here... All notes are timestamped and immutable.">Reviewed uploaded evidence. Two platform usernames identified: @user_xyz on Instagram, @anon9982 on Telegram. SLCERT requested to run IP trace on Telegram account. Awaiting response.</textarea>
+                  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+                    <select class="filter-select"><option>Under Investigation</option><option>Pending Legal</option><option>Escalated</option><option>Resolved</option></select>
+                    <button class="btn btn-primary btn-sm">Save Note & Update Status</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Side col -->
+              <div style="width:280px;flex-shrink:0;">
+                <div class="detail-card">
+                  <h4>🏢 Agency Assignment</h4>
+                  <div style="margin-bottom:12px;">
+                    <div style="font-size:11px;font-weight:700;color:var(--grey-400);text-transform:uppercase;margin-bottom:4px;">Primary</div>
+                    <div style="background:var(--navy);color:white;border-radius:7px;padding:8px 12px;font-size:13px;font-weight:600;">CCID — Cyber Crimes Investigation</div>
+                  </div>
+                  <div style="margin-bottom:12px;">
+                    <div style="font-size:11px;font-weight:700;color:var(--grey-400);text-transform:uppercase;margin-bottom:4px;">Secondary</div>
+                    <div style="background:var(--grey-600);color:white;border-radius:7px;padding:8px 12px;font-size:13px;font-weight:600;">SLCERT — Technical Support</div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" style="width:100%;">+ Request Agency Support</button>
+                </div>
+
+                <div class="detail-card">
+                  <h4>📜 Audit Activity Log</h4>
+                  <ul class="activity-list">
+                    <li class="activity-item">
+                      <span class="act-time">Today 09:12</span>
+                      <span class="act-text"><strong>S. Karunaratne</strong> added investigation note</span>
+                    </li>
+                    <li class="activity-item">
+                      <span class="act-time">6 May 08:30</span>
+                      <span class="act-text"><strong>SLCERT</strong> collaboration request sent</span>
+                    </li>
+                    <li class="activity-item">
+                      <span class="act-time">5 May 15:20</span>
+                      <span class="act-text"><strong>S. Karunaratne</strong> viewed evidence file (watermarked)</span>
+                    </li>
+                    <li class="activity-item">
+                      <span class="act-time">5 May 11:00</span>
+                      <span class="act-text"><strong>Supervisor R. Mendis</strong> assigned case to S. Karunaratne</span>
+                    </li>
+                    <li class="activity-item">
+                      <span class="act-time">5 May 14:32</span>
+                      <span class="act-text"><strong>System</strong> auto-routed to CCID (Cybercrime)</span>
+                    </li>
+                    <li class="activity-item">
+                      <span class="act-time">5 May 14:32</span>
+                      <span class="act-text"><strong>Reporter</strong> submitted anonymous report</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="detail-card" style="border:1.5px solid rgba(192,57,43,0.3);">
+                  <h4>⚠️ SLA Status</h4>
+                  <div style="font-size:28px;font-weight:700;color:var(--green);margin-bottom:4px;">51h 30m</div>
+                  <div style="font-size:12px;color:var(--grey-400);margin-bottom:8px;">Remaining before SLA breach (72h limit)</div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:29%;background:var(--green);"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div><!-- end cms-cases -->
+
+      <!-- ── AGENCIES ── -->
+      <div id="cms-agencies" class="cms-section">
+        <div class="cms-topbar">
+          <h2>🏢 Agency Overview</h2>
+          <div class="topbar-actions">
+            <button class="notif-bell">🔔<span class="notif-count">3</span></button>
+          </div>
+        </div>
+        <div class="cms-content">
+          <div class="agency-grid">
+            <div class="agency-card" style="border-top-color:#1A3E6F;">
+              <h4>Police Children & Women Bureau</h4>
+              <div class="agency-abbr">PCWB — Primary SGBV Handler</div>
+              <div class="agency-stat"><span>Active Cases</span><span style="color:var(--navy);">34</span></div>
+              <div class="agency-stat"><span>Resolved MTD</span><span style="color:var(--green);">59</span></div>
+              <div class="agency-stat"><span>Avg Resolution Time</span><span>4.2 days</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:63%;"></div></div>
+            </div>
+            <div class="agency-card" style="border-top-color:#E8A020;">
+              <h4>Cyber Crimes Investigation Division</h4>
+              <div class="agency-abbr">CCID — Cybercrime & TFGBV</div>
+              <div class="agency-stat"><span>Active Cases</span><span style="color:var(--navy);">22</span></div>
+              <div class="agency-stat"><span>Resolved MTD</span><span style="color:var(--green);">40</span></div>
+              <div class="agency-stat"><span>Avg Resolution Time</span><span>6.8 days</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:45%;"></div></div>
+            </div>
+            <div class="agency-card" style="border-top-color:#1E7B47;">
+              <h4>National Child Protection Authority</h4>
+              <div class="agency-abbr">NCPA — Child Safety</div>
+              <div class="agency-stat"><span>Active Cases</span><span style="color:var(--navy);">18</span></div>
+              <div class="agency-stat"><span>Resolved MTD</span><span style="color:var(--green);">26</span></div>
+              <div class="agency-stat"><span>Avg Resolution Time</span><span>3.1 days</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:72%;"></div></div>
+            </div>
+            <div class="agency-card" style="border-top-color:#8E44AD;">
+              <h4>Ministry of Women & Child Affairs</h4>
+              <div class="agency-abbr">MoWCA — Governance & Oversight</div>
+              <div class="agency-stat"><span>Active Cases</span><span style="color:var(--navy);">8</span></div>
+              <div class="agency-stat"><span>Resolved MTD</span><span style="color:var(--green);">14</span></div>
+              <div class="agency-stat"><span>Avg Resolution Time</span><span>2.5 days</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:85%;background:#8E44AD;"></div></div>
+            </div>
+            <div class="agency-card" style="border-top-color:#3498DB;">
+              <h4>Sri Lanka CERT</h4>
+              <div class="agency-abbr">SLCERT — Technical Cyber Response</div>
+              <div class="agency-stat"><span>Active Cases</span><span style="color:var(--navy);">7</span></div>
+              <div class="agency-stat"><span>Resolved MTD</span><span style="color:var(--green);">12</span></div>
+              <div class="agency-stat"><span>Avg Resolution Time</span><span>8.4 days</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:38%;background:#3498DB;"></div></div>
+            </div>
+            <div class="agency-card" style="border-top-color:var(--grey-400);cursor:default;opacity:0.7;">
+              <h4>Other / Extensible</h4>
+              <div class="agency-abbr">Future Partner Agencies</div>
+              <div style="font-size:13px;color:var(--grey-400);margin-top:12px;">New agencies can be onboarded via system configuration without code changes.</div>
+            </div>
+          </div>
+        </div>
+      </div><!-- end cms-agencies -->
+
+      <!-- ── INBOX ── -->
+      <div id="cms-inbox" class="cms-section">
+        <div class="cms-topbar">
+          <h2>📬 New Assignments</h2>
+          <div class="topbar-actions">
+            <button class="notif-bell">🔔<span class="notif-count">3</span></button>
+          </div>
+        </div>
+        <div class="cms-content">
+          <div class="case-table-card">
+            <div class="case-table-head">
+              <h3>Unassigned / New Cases — CCID</h3>
+            </div>
+            <table>
+              <thead>
+                <tr><th>Case ID</th><th>Category</th><th>Submitted</th><th>Priority</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="td-id">NCMP-2026-09301</td>
+                  <td>💰 Sextortion</td>
+                  <td>6 May 2026</td>
+                  <td><span class="priority-dot critical"></span>Critical</td>
+                  <td><button class="btn btn-primary btn-sm" onclick="switchCmsSection('cases')">Accept & Assign</button></td>
+                </tr>
+                <tr>
+                  <td class="td-id">NCMP-2026-09298</td>
+                  <td>💻 Online Harassment</td>
+                  <td>6 May 2026</td>
+                  <td><span class="priority-dot high"></span>High</td>
+                  <td><button class="btn btn-primary btn-sm" onclick="switchCmsSection('cases')">Accept & Assign</button></td>
+                </tr>
+                <tr>
+                  <td class="td-id">NCMP-2026-09255</td>
+                  <td>🔐 Identity Theft</td>
+                  <td>5 May 2026</td>
+                  <td><span class="priority-dot medium"></span>Medium</td>
+                  <td><button class="btn btn-secondary btn-sm" onclick="switchCmsSection('cases')">Redirect to SLCERT</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div><!-- end panel-internal -->
+
+<script src="app.js"></script>
+</body>
+</html>
